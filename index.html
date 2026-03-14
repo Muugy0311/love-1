@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Миний хайрт чамд ❤️</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      padding: 20px;
+      position: relative;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 25px;
+      padding: 25px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      z-index: 2;
+      animation: fadeIn 1.3s ease;
+    }
+
+    .photo {
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 5px solid rgba(255,255,255,0.7);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .name {
+      color: #fff700;
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin: 12px 0;
+    }
+
+    .btn {
+      margin-top: 12px;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 30px;
+      background: #ff3d68;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 8px 18px rgba(255, 61, 104, 0.35);
+      margin-right: 8px;
+      margin-left: 8px;
+    }
+
+    .btn:hover {
+      transform: scale(1.06);
+      background: #ff174f;
+    }
+
+    .message {
+      margin-top: 20px;
+      display: none;
+      font-size: 1.1rem;
+      color: #fff;
+      animation: fadeIn 1s ease;
+    }
+
+    .footer {
+      margin-top: 18px;
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      color: rgba(255,255,255,0.75);
+      animation: floatUp linear forwards;
+      z-index: 1;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 500px) {
+      .card {
+        padding: 20px 16px;
+      }
+
+      h1 {
+        font-size: 1.7rem;
+      }
+
+      p {
+        font-size: 0.98rem;
+      }
+
+      .photo {
+        width: 150px;
+        height: 150px;
+      }
+
+      .btn {
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="photo">
+      <img src="hair.png" alt="My Love">
+    </div>
+
+    <h1>Чамдаа, <span class="name">Хайрт минь</span> ❤️</h1>
+
+    <p>
+      Чи миний амьдралын хамгийн гоё учрал.
+      Чамтай байх мөч бүр миний хувьд хамгийн аз жаргалтай мөч.
+    </p>
+
+    <p>
+      Миний зүрх үргэлж чиний төлөө цохилдог.
+      Би чамд маш их хайртай. 💖
+    </p>
+
+    <button class="btn" onclick="showMessage()">Зурвас унших 💌</button>
+    <button class="btn" onclick="toggleMusic()">Дуу тоглуулах 🎵</button>
+
+    <div class="message" id="loveMessage">
+      Чи бол миний хамгийн үнэтэй хүн. Үргэлж инээж яваарай, гүнжхэн минь. 🌹
+    </div>
+
+    <div class="footer">
+      Forever yours 💘
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="love.mp3" type="audio/mpeg">
+    Таны browser audio дэмжихгүй байна.
+  </audio>
+
+  <script>
+    const message = document.getElementById("loveMessage");
+    const music = document.getElementById("bgMusic");
+    let isPlaying = false;
+
+    function showMessage() {
+      message.style.display = "block";
+    }
+
+    function toggleMusic() {
+      if (!isPlaying) {
+        music.play();
+        isPlaying = true;
+      } else {
+        music.pause();
+        isPlaying = false;
+      }
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+      heart.style.animationDuration = (Math.random() * 3 + 5) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+</body>
+</html>
